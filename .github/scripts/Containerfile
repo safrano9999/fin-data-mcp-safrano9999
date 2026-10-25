@@ -2,14 +2,15 @@
 # Source of truth: SCRIPTS/githubactions. Generated copies are overwritten.
 FROM docker.io/library/node:26.12.1-alpine@sha256:40cd011b55415bc894e45b02fdd5a5dfde056921b7d23a64c74f80497af48797 AS node-runtime
 FROM scratch AS sources
-ADD --checksum=sha256:a44f4de19f4317b23322b1e50a0315d08d7efd83d539463ab1ebece2fd7b3aaf \
-    https://codeload.github.com/CohenD/fin-data-mcp/tar.gz/b4060af854e8ea4292156c675a1de9718893d5cb /fin-data.tar.gz
+ADD --checksum=sha256:0198eb1734f75bd335c37ab85ef2da5b1aef0e72ee83437873309c351f3f5c1f \
+    https://codeload.github.com/safrano9999/fin-data-mcp/tar.gz/d7af161abd200764e652103949c3596ead7006f6 /fin-data.tar.gz
 
 FROM node-runtime AS fin-data-build
 WORKDIR /opt/fin-data-mcp
 RUN --mount=type=bind,from=sources,source=/fin-data.tar.gz,target=/tmp/fin-data.tar.gz \
     tar -xzf /tmp/fin-data.tar.gz --strip-components=1 \
     && npm ci --ignore-scripts --no-audit --no-fund \
+    && npm test \
     && npm run build \
     && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
 
@@ -25,7 +26,8 @@ WORKDIR /opt/fin-data-mcp
 LABEL org.opencontainers.image.title="Financial Data MCP" \
       org.opencontainers.image.source="https://github.com/safrano9999/fin-data-mcp-safrano9999" \
       org.opencontainers.image.licenses="MIT" \
-      io.safrano9999.upstream.revision="b4060af854e8ea4292156c675a1de9718893d5cb" \
+      io.safrano9999.upstream.source="https://github.com/safrano9999/fin-data-mcp" \
+      io.safrano9999.upstream.revision="d7af161abd200764e652103949c3596ead7006f6" \
       io.safrano9999.nodejs.version="26.12.1" \
       io.safrano9999.supergateway.version="4.1.0"
 USER node

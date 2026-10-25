@@ -1,0 +1,18 @@
+#CONTAINER-NAME
+CONTAINER_NAME=fin-data-mcp
+
+#container-command: image
+IMAGE=ghcr.io/safrano9999/fin-data-mcp-safrano9999:latest
+
+#default-preset: 127.0.0.1
+FIN_DATA_MCP_PUBLISH_HOST=127.0.0.1
+
+# Leave blank for Podman-network-only access. The internal MCP port is always 8000.
+#container-port: FIN_DATA_MCP_PUBLISH_PORT 8000
+FIN_DATA_MCP_PUBLISH_PORT=
+
+# Additional Quadlet settings, such as Network=core.
+#repeat-group: ADDITIONAL_LINE suffix02 ADDITIONAL_LINE
+#repeat-freeform: ADDITIONAL_LINE
+ADDITIONAL_LINE=Pull=never
+ADDITIONAL_LINE_02=

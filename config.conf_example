@@ -1,0 +1,2 @@
+# No additional application configuration is required.
+# API credentials belong in env.example; deployment settings in container.example.
